@@ -1,0 +1,114 @@
+@font-face{font-family:"Chango";src:url(fonts/chango.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Anton";src:url(fonts/anton.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Permanent Marker";src:url(fonts/permanent-marker.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Racing Sans One";src:url(fonts/racing-sans-one.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Shrikhand";src:url(fonts/shrikhand.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Knewave";src:url(fonts/knewave.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Rubik Wet Paint";src:url(fonts/rubik-wet-paint.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-700i.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color-scheme:dark;font:16px/1.5 Inter,system-ui,sans-serif;color:#fff;background:var(--g);overflow-x:clip}
+button,select{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.im{font-family:Anton,Impact,sans-serif;font-style:italic;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.mo{font:italic 700 14px/1.3 "JetBrains Mono",monospace;text-transform:uppercase}
+.top{background:#07070b;position:relative;z-index:2}.top>div{max-width:1180px;margin:auto;display:flex;align-items:center;gap:10px 14px;padding:12px 20px}
+.top svg.lg{width:46px;height:46px;flex:none}.top .im{font-size:25px;line-height:1.1;white-space:nowrap}.top .mo{color:var(--c1);font-size:12px;white-space:nowrap}
+.deck{margin-left:auto;display:flex;align-items:center;gap:10px;min-height:46px;background:none;border:0;padding:0 4px;color:#fff;font-size:20px;white-space:nowrap}.deck img{width:26px;height:46px;object-fit:cover;object-position:78% 50%;border-radius:13px;border:2px solid #fff;transform:rotate(12deg)}.deck svg{width:14px}
+dialog{width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:4px solid #07070b;background:#fff6dc;color:#14121c;box-shadow:9px 9px 0 var(--c3);overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#06060ed9}
+.dh{position:sticky;top:0;z-index:1;background:#07070b;color:#fff6dc;display:flex;align-items:center;justify-content:space-between;padding:8px 12px 8px 22px}.dh h2{margin:0;font-size:32px;font-weight:400;line-height:1.3}.dh button{width:48px;height:48px;border:0;background:none;color:inherit;font-size:30px;line-height:1}
+.dp{margin:0;padding:16px 22px 4px;color:#4a5560}.dk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:12px 26px 26px 22px}
+.dk button{border:4px solid #07070b;background:#07070b;color:#fff;padding:0;text-align:left;display:block}.dk img{display:block;width:100%;aspect-ratio:3;object-fit:cover}.dk span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;font-weight:700;font-size:16px}.dk small{font-size:14px;font-style:normal}
+.dk button[aria-pressed=true]{box-shadow:5px 5px 0 var(--c3)}.dk button[aria-pressed=true] span{background:#ffd84a;color:#14121c}.dk :focus-visible,.dh :focus-visible{outline:4px solid #1d5cff}
+.page{position:relative;isolation:isolate;padding:0 24px 0}.page:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--pat);opacity:var(--po)}
+main{max-width:1180px;margin:auto;background:var(--board);color:var(--type);box-shadow:0 0 0 4px #07070b,0 0 calc(70px*var(--glow)) var(--c1)}
+.ban{margin:0;display:block;aspect-ratio:3;overflow:hidden;background:#07070b}.ban img{display:block;width:100%;height:100%;object-fit:cover;filter:var(--f)}
+.chk{height:20px;background:conic-gradient(#07070b 25%,var(--cream) 0 50%,#07070b 0 75%,var(--cream) 0) 0 0/20px 20px}
+.bar{background:var(--cream);color:#0c0b12;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 26px}
+.tabs{display:flex;gap:8px}.tabs button{border:3px solid #0c0b12;background:none;min-height:46px;padding:0 16px;transform:skewX(-6deg);font-size:19px}.tabs button[aria-selected=true]{background:#0c0b12;color:var(--c0)}.tabs small{font:600 13px Inter,sans-serif;text-transform:none;letter-spacing:0;margin-left:8px;font-style:normal}
+.say{display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);gap:20px 34px;align-items:center;padding:30px 30px 28px;background:radial-gradient(circle,var(--dot) 1.500px,transparent 1.600px) 0 0/10px 10px,#07070b}
+.word{font-size:18px;line-height:1.45;margin:0;font-weight:550;max-width:34em;background:#07070b}.word b{color:var(--c1)}
+.facts{margin:0;display:grid;grid-template-columns:1.300fr 1.100fr 1fr}.facts div{padding:6px 0 6px 18px;position:relative}.facts div:before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:3px;background:#5b5b68;transform:skewX(-6deg)}
+.facts dt{color:var(--c1)}.facts dd{margin:4px 0 0;font-size:32px;line-height:1.2;white-space:nowrap}.facts dd small{font-size:19px}
+.alert{background:#ff4b3e;color:#170200;padding:13px 30px;font-weight:700}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 30px 12px}.sec h2{margin:0;font-size:34px;line-height:1.15;display:flex;align-items:center;gap:12px;font-weight:400}.sec h2 svg{width:40px;height:26px;flex:none}
+.un{display:flex;border:2px solid var(--type);transform:skewX(-6deg)}.un button{border:0;background:none;min-height:42px;padding:0 14px}.un button[aria-pressed=true]{background:var(--type);color:var(--board)}
+.in{padding:0 30px 0 62px}
+.win{display:grid;grid-template-columns:4fr 4fr 6fr 5fr;gap:0;border:4px solid #07070b;background:#07070b}
+.win button{position:relative;border:0;text-align:left;color:#0c0b12;padding:12px 12px 14px;background:radial-gradient(circle,#0003 1.500px,transparent 1.600px) 0 0/8px 8px,var(--w);line-height:1.3;font-size:15px;font-weight:600;display:flex;flex-direction:column;align-items:flex-start}
+.win button+button{border-left:4px solid #07070b}.win button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #07070b,inset 0 0 0 6px #fff}
+.win .im{font-size:25px;line-height:1.15}.win .mo{font-size:14px;font-style:normal}.win .n{font-size:44px;line-height:1.1;margin-top:8px}.win .n small{font-size:22px;margin-left:6px}.win span{background:none}
+.best{position:absolute;right:8px;top:10px;background:#07070b!important;color:#fff;padding:3px 8px;transform:rotate(-7deg);font:700 14px "JetBrains Mono",monospace}
+.det{margin:12px 0 0;font-size:15px;color:var(--sub)}.det b{color:var(--type)}
+.key{display:flex;gap:16px}.key i{display:inline-block;width:26px;border-top:4px solid var(--wind);vertical-align:middle;margin-right:8px}.key i.gu{border-top:3px dashed var(--gust)}
+.gw{position:relative;touch-action:pan-y;border-inline:4px solid transparent}.gw svg{display:block;width:100%;height:280px;overflow:visible}.gw text{font:700 14px "JetBrains Mono",monospace;fill:var(--sub)}
+.tip{position:absolute;top:10px;transform:translateX(-50%);background:var(--tb);color:var(--tt);padding:5px 14px;font-size:15px;font-weight:700;white-space:nowrap;pointer-events:none}
+.foot{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:26px 30px 30px}.foot p{margin:0;color:var(--sub);font-size:15px}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:var(--c0);color:#0c0b12;text-decoration:none;font-size:19px;transform:skewX(-6deg);box-shadow:4px 4px 0 var(--c3)}
+@media(max-width:860px){.say{grid-template-columns:minmax(0,1fr)}.page{padding:0 10px}.bar,.sec,.foot,.alert{padding-left:16px;padding-right:16px}.say{padding:22px 16px}.in{padding:0 12px}.sec{padding-top:20px}}
+@media(max-width:640px){.page{padding:0 6px}.top>div{padding:9px 12px;gap:9px}.top svg.lg{width:38px;height:38px}.top .im{font-size:19px}.top .mo{font-size:12px}.top .co,.nope{display:none}.deck{font-size:17px;gap:7px;padding:0}.deck img{width:21px;height:38px}.dh{padding-left:14px}.dh h2{font-size:25px}.dp{padding:12px 14px 0;font-size:15px}.dk{gap:8px;padding:12px 14px 16px 10px}.dk button{border-width:3px}.dk span{display:block;padding:5px 7px;font-size:14px;line-height:1.25}.dk small{display:block;font-size:12px}.dk .ck{display:none}.chk{height:12px;background-size:12px 12px}
+.tabs button{font-size:16px;padding:0 11px}.tabs small{display:block;margin:-3px 0 0}.bar{padding:9px 10px}.bar .mo{font-size:12px;text-align:right}
+.word{font-size:17px}.facts div{padding-left:10px}.facts dt{font-size:12px;letter-spacing:-.03em}.facts dd{font-size:23px}.facts dd small{font-size:14px}
+.sec h2{font-size:26px;gap:9px}.sec h2 svg{width:30px;height:20px}.in{padding:0 6px}.win{border-width:3px}.win button{padding:9px 5px 13px 7px}.win button+button{border-left-width:3px}.win .im{font-size:16px}.win .mo{font-size:12px;letter-spacing:-.04em}.win .n{font-size:32px}.win .n small,.win .x,.best{display:none}.gw{border-inline-width:3px}.gw svg{height:215px}.gw text{font-size:13px}.key{gap:10px}.key.mo{font-size:12px}.key i{width:16px;margin-right:5px}.det{padding:0 6px}.tip{font-size:13px;padding:4px 9px}}
+.band{--board:#11111c;--type:#fffdf4;--sub:#d5d3e5;background:var(--board);color:var(--type);padding-bottom:22px}.say{color:#fff}main :focus-visible{outline-color:var(--type)}.say :focus-visible{outline-color:#fff}.bar :focus-visible,.win :focus-visible{outline-color:#1d5cff}
+.alert.caution{background:#ffc23d}.alert.safe{background:#2a1416;color:#ffe3de;font-weight:500;font-size:15px}.win button.gone{filter:saturate(.35) brightness(.72)}.det.src{font-size:14px}
+/* where the answer goes: now, big, top, sticker, swap */
+main{display:flex;flex-direction:column}.ban{position:relative}.ban h1{margin:0;height:100%}
+
+[data-lay=big] .say,[data-lay=top] .say{grid-template-columns:minmax(0,1fr);gap:14px}
+[data-lay=big] .say>div,[data-lay=top] .say>div{display:grid}[data-lay=big] .word,[data-lay=top] .word{font-size:20px;max-width:46em}
+[data-lay=top] .ban,[data-lay=top] .chk{order:1}[data-lay=top] #rw{order:2}[data-lay=top] #rw~*{order:3}[data-lay=top] .bar{border-bottom:4px solid #07070b}
+[data-lay=sticker] .wall,[data-lay=swap] .wall{display:none}
+[data-lay=sticker] .ban{overflow:visible;z-index:1}[data-lay=sticker] .big{position:absolute;left:50%;top:100%;transform:translate(-50%,-34%);background:#07070b;border-radius:.3em;box-shadow:0 0 0 .05em #000}
+[data-lay=sticker] .chk{order:0}[data-lay=sticker] .bar{padding-top:var(--drop)}
+[data-lay=swap] .ban{display:grid;grid-template-columns:52fr 48fr;background:var(--g)}[data-lay=swap] .ban h1{grid-column:2;grid-row:1;border-left:6px solid #07070b;overflow:hidden}[data-lay=swap] .ban img{object-position:100% 50%}
+[data-lay=swap] .ban:before{content:"";position:absolute;inset:0;background:var(--pat);opacity:calc(.6*var(--po))}[data-lay=swap] .big{grid-column:1;grid-row:1;position:relative;place-self:center;background:#07070bd9;border-radius:.3em}
+/* The answer as a shop sign. Three signs to compare; every size is in em so a sign scales with its text. The page around it never dims. */
+.v,.big{line-height:1;margin:0;font-weight:400;font-family:var(--font),Impact,sans-serif}
+.sg{display:inline-block;position:relative;white-space:nowrap;line-height:1.08;text-align:center;--n:var(--c0);--m:var(--c1);--lit:1}
+.sg.slant .tx{font-style:italic;text-transform:uppercase}.sg i{font-style:inherit}.sg .sm{display:none}
+.is-maybe{--n:#ffb02e;--m:#ffb02e}.is-off{--n:#ff3340;--m:#ff3340}.is-storm{--n:#ff7a1a;--m:#ffd21a}.is-night{--n:#9dbcff;--m:#7f7bff}.is-wait{--n:#9a9cab;--m:#6d6f7d}
+/* 1. bare neon tubes */
+.s1{padding:.12em .2em .3em}.s1 .tx{-webkit-text-stroke:.022em currentColor;font-family:"Tilt Neon",sans-serif;font-style:normal!important;text-transform:none!important;color:color-mix(in srgb,var(--n) 22%,#fff);text-shadow:0 0 .03em var(--n),0 0 .1em var(--n),0 0 .24em var(--n),0 0 .6em var(--n)}
+.s1:after{content:"";position:absolute;left:.3em;right:.3em;bottom:.12em;height:.055em;border-radius:1em;background:color-mix(in srgb,var(--m) 30%,#fff);box-shadow:0 0 .06em .01em var(--m),0 0 .2em .03em var(--m),0 0 .5em .05em var(--m)}
+.s1.is-off .tx{text-shadow:0 0 .03em var(--n),0 0 .12em var(--n);color:#ff8a90}.s1.is-off:after{background:#4c4d5a;box-shadow:none}
+.s1.is-night .tx{text-shadow:0 0 .03em var(--n),0 0 .16em var(--n)}.s1.is-night:after{opacity:.55}
+.s1.is-wait .tx{color:var(--n);text-shadow:none}.s1.is-wait:after{background:#4c4d5a;box-shadow:none}
+/* 2. the OPEN sign in a shop window; the CLOSED one is the board on the door */
+.s2{padding:.3em .5em .32em;border:.06em solid color-mix(in srgb,var(--m) 35%,#fff);border-radius:.42em;background:#0b0b13;box-shadow:0 0 .1em var(--m),0 0 .4em var(--m),inset 0 0 .1em var(--m),inset 0 0 .35em color-mix(in srgb,var(--m) 60%,transparent)}
+.s2:before{content:"";position:absolute;inset:.09em;border:.035em solid color-mix(in srgb,var(--c3) 45%,#fff);border-radius:.3em;box-shadow:0 0 .08em var(--c3),0 0 .25em var(--c3),inset 0 0 .15em var(--c3)}
+.s2 .tx{color:color-mix(in srgb,var(--n) 45%,#fff);text-shadow:0 0 .1em color-mix(in srgb,var(--n) 70%,transparent),0 0 .45em var(--n)}
+.s2.is-maybe:before,.s2.is-storm:before,.s2.is-night:before{border-color:color-mix(in srgb,var(--n) 45%,#fff);box-shadow:0 0 .1em var(--n)}
+.s2.is-night{box-shadow:0 0 .15em var(--m)}.s2.is-night .tx{text-shadow:0 0 .12em var(--n)}
+.s2.is-off,.s2.is-wait{margin-top:.62em;padding:.2em .5em .26em;border:.05em solid #fff;border-radius:.16em;background:#cf1f2e;box-shadow:.05em .07em 0 #0007;transform-origin:50% -.55em}
+.s2.is-off:before,.s2.is-wait:before{inset:.06em;border:.02em solid #fffc;border-radius:.1em;box-shadow:none}
+.s2.is-off .tx,.s2.is-wait .tx{color:#fff;text-shadow:none}.s2.is-off .sm,.s2.is-wait .sm{display:block;font:700 .2em/1.2 Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#fff;padding-top:.25em}
+.s2.is-off:after,.s2.is-wait:after{content:"";position:absolute;left:22%;right:22%;bottom:100%;height:.52em;background:linear-gradient(to top left,transparent calc(50% - .015em),#d9d4c6 calc(50% - .015em) calc(50% + .015em),transparent calc(50% + .015em)) 0 0/50% 100% no-repeat,linear-gradient(to top right,transparent calc(50% - .015em),#d9d4c6 calc(50% - .015em) calc(50% + .015em),transparent calc(50% + .015em)) 100% 0/50% 100% no-repeat}
+.s2.is-wait{background:#fff6dc;border-color:#14121c}.s2.is-wait:before{border-color:#14121c}.s2.is-wait .tx,.s2.is-wait .sm{color:#14121c}
+/* 3. a theater board with bulbs running around it */
+.s3{padding:.5em .72em .52em;border-radius:.2em;background:#1b0f16;box-shadow:0 0 0 .035em #000,0 0 .7em color-mix(in srgb,var(--n) 60%,transparent)}
+.s3:before{content:"";position:absolute;inset:.29em;border-radius:.08em;background:radial-gradient(ellipse,color-mix(in srgb,var(--n) 55%,#fff),var(--n) 85%);box-shadow:0 0 .25em var(--n)}
+.s3 .tx{position:relative;color:#0c0b12;text-shadow:none}.s3 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.s3 rect{fill:none;stroke-linecap:round;x:.145em;y:.145em;width:calc(100% - .29em);height:calc(100% - .29em);rx:.12em}
+.s3 .dk0{stroke:#5b4a45;stroke-width:.13em}.s3 .lt{stroke:#fff6d0;stroke-width:.13em;filter:drop-shadow(0 0 .05em #ffd75e) drop-shadow(0 0 .12em #ffb02e)}
+.s3.is-off,.s3.is-wait{box-shadow:0 0 0 .035em #000}.s3.is-off:before,.s3.is-wait:before{background:#cfc8b6;box-shadow:inset 0 0 .3em #0005}.s3.is-off .lt,.s3.is-wait .lt{display:none}.s3.is-off .tx{color:#a3121f}.s3.is-off .dk0,.s3.is-wait .dk0{stroke:#6a5a55}
+.s3.is-night:before{background:#27306e;box-shadow:none}.s3.is-night .tx{color:#dfe7ff}.s3.is-night .lt{stroke:#ffe9b8;opacity:.75}.s3.is-night{box-shadow:0 0 0 .035em #000,0 0 .3em #5a6bd080}
+/* movement: on blinks, maybe struggles to stay lit, storm flashes slowly, off and night hold still. The words never go fully dark and nothing flashes more than twice a second. */
+@media(prefers-reduced-motion:no-preference){
+.s1.is-on .tx i,.s1.is-on:after{animation:blink 2.4s infinite}.s1.is-on .tx i+i{animation-delay:.3s}.s1.is-on:after{animation-delay:.6s}
+@keyframes blink{0%,62%{opacity:1}66%,78%{opacity:.28}82%,100%{opacity:1}}
+.s2.is-on .tx{animation:blink2 1.8s infinite}.s2.is-on:before{animation:swapa 1.8s infinite}.s2.is-on{animation:frame 1.8s infinite}
+@keyframes blink2{0%,55%{opacity:1}60%,90%{opacity:.5}95%,100%{opacity:1}}
+@keyframes swapa{0%,45%{opacity:.15}50%,95%{opacity:1}100%{opacity:.15}}
+@keyframes frame{0%,45%{border-color:color-mix(in srgb,var(--m) 35%,#fff);box-shadow:0 0 .1em var(--m),0 0 .5em var(--m),inset 0 0 .35em var(--m)}50%,95%{border-color:color-mix(in srgb,var(--m) 45%,#15151f);box-shadow:0 0 .05em var(--m)}}
+.s1.is-maybe .tx i,.s2.is-maybe .tx,.s3.is-maybe:before{animation:stutter 4.6s infinite}.s1.is-maybe:after,.s2.is-maybe:before{animation:stutter 4.6s .5s infinite}
+@keyframes stutter{0%,30%{opacity:1}34%{opacity:.4}42%,52%{opacity:.85}58%,74%{opacity:.35}80%{opacity:.7}90%,100%{opacity:1}}
+.s1.is-storm .tx,.s2.is-storm .tx{animation:warn 2s infinite}.s1.is-storm:after,.s2.is-storm:before{animation:warn 2s 1s infinite}
+@keyframes warn{0%,45%{opacity:1}55%,90%{opacity:.5}100%{opacity:1}}
+.s2.is-off,.s2.is-wait{animation:sway 5s ease-in-out infinite}@keyframes sway{0%,100%{rotate:-1.4deg}50%{rotate:1.4deg}}
+.s3.is-on .lt{animation:run .9s steps(3) infinite}.s3.is-on:before{animation:board 2.7s infinite}@keyframes run{to{stroke-dashoffset:-3}}@keyframes board{0%,70%{filter:none}76%,92%{filter:brightness(.62)}100%{filter:none}}
+.s3.is-maybe .lt{animation:run 3.6s steps(3) infinite}.s3.is-storm .lt{animation:run 2.4s steps(3) infinite}.s3.is-storm:before{animation:board 2.4s infinite}
+}
+/* the wall the sign hangs on */
+.wall{display:grid;place-items:center;margin:-8px 0 4px;padding:14px 0;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--halo) calc(26%*var(--ha)),transparent),transparent 68%)}
+@media(max-width:640px){.all{padding:10px;gap:6px}.all>div{min-height:80px;padding:6px 2px}.all .v{font-size:17px}.all h3{font-size:15px}}
