@@ -32,7 +32,7 @@ const FULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Satur
 const pacificDay = () => FULL.indexOf(new Intl.DateTimeFormat("en-US", {weekday:"long", timeZone:"America/Los_Angeles"}).format(new Date()));
 const $ = (s, r = document) => r.querySelector(s), PTS = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"], pt = d => PTS[Math.round(d / 22.5) % 16];
 const RIDE = 16.7, WIN = [["Morning","10 AM–12","10–12",0,4],["Midday","12–2 PM","12–2",4,8],["Afternoon","2–5 PM","2–5",8,14],["Evening","5–7:30 PM","5–7:30",14,19]];
-const S = {look:"dark", lay:"top", sign:"2", deck:null, dow:pacificDay(), tab:"today", unit:"mph", win:2, at:null};
+const S = {look:"dark", lay:"top", sign:"2", nx:"wed", deck:null, dow:pacificDay(), tab:"today", unit:"mph", win:2, at:null};
 const sp = v => Math.round(S.unit === "mph" ? v : v / 1.15078), un = () => S.unit === "mph" ? "mph" : "knots";
 const clock = i => { const m = 600 + i * 30, h = Math.floor(m / 60); return `${h % 12 || 12}${m % 60 ? ":30" : ""} ${h < 12 ? "AM" : "PM"}`; };
 const avg = (a, i, j) => a.slice(i, j + 1).reduce((x, y) => x + y, 0) / (j - i + 1);
@@ -121,6 +121,33 @@ function talk(s, v, c, td, w, winter) {
   const later = c.check_back ? `The real call lands at ${c.check_back.replace(":00", "")}.` : "The real call lands in the morning.";
   return [{on:"Tomorrow looks like a good one.", maybe:"Tomorrow has a shot.", off:"Tomorrow doesn't look like it."}[v.status], time, v.status === "off" && wind ? `Expect ${wind.replace(/^it's/, "wind that's").replace("and it's", "that's")}.` : v.status === "off" ? "" : peak, later].filter(Boolean).join(" ");
 }
+/* Owner, 2027-01-01: only in a drought. If today or tomorrow is green the page already says so, and this stays away.
+   Otherwise, when the answer is "off": the next day that looks good, as a guess. Tomorrow comes from our evening call, with a start time if the hourly forecast has one.
+   Days after that come from the week-ahead forecast (s.week = {made, days:[{date, chance_pct}]}), by day only: its first day at 50% or better was the exact day
+   50 to 78% of the time up to 3 days out and 42% or less after that (week-ahead-2027-01-01.md), so farther days say "around". No week data: tomorrow or nothing. */
+const LONG = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], NONE_YET = {when:"Nothing clear yet", sub:"That can change fast, so check back."};
+const GUESS = "Best guess for now. Check back for updates.";
+function nextGood(s, tab) {
+  const w = when(s), from = tab === "tomorrow" ? 2 : 1, wk = s.week && LV.now() - new Date(s.week.made) < 36 * 36e5 && Array.isArray(s.week.days) ? s.week.days.filter(d => d && d.date && has(d.chance_pct)) : null;
+  if (!w.after && dayOf(new Date(s.generated_at)) === w.today && callOf((s.models || {})[s.default_model]) === "on") return null;
+  for (let n = from; n <= 7; n++) {
+    const date = shiftDay(w.today, n), d = wk && wk.find(x => x.date === date);
+    if (n === 1) {
+      const c = evening(s), st = c && c.forecast_date === date ? callOf(c) : "wait";
+      if (st === "on") return null;
+      if (st === "maybe") {
+        const fc = [s.forecast, s.forecast_next].find(f => f && f.date === date), h = fc && fc.window && fc.window.start_hour;
+        return {when:`Maybe tomorrow${has(h) && h >= 9 && h < 19 ? ` around ${hrs(h).replace(":00", "")}` : ""}`, sub:GUESS};
+      }
+      if (st !== "wait") continue;
+      if (d && d.chance_pct >= 70) return null;
+    }
+    if (!d || d.chance_pct < 50) continue;
+    const day = n === 1 ? "tomorrow" : (n === 7 ? "next " : "") + LONG[dowOf(date)], t = (d.chance_pct < 70 ? "maybe " : "") + (n > 3 ? "around " : "") + day;
+    return {when:t[0].toUpperCase() + t.slice(1), sub:GUESS};
+  }
+  return wk && wk.length > 3 ? NONE_YET : null;
+}
 function skin() {
   const t = THEMES[S.deck ?? themeDay()], p = t.p, look = p.light ? S.look : "", dark = look === "dark" || look === "deep", r = document.documentElement.style;
   const v = {g:p.wall, c0:p.flash, c1:p.aqua, c3:p.punch, w0:p.mo, w1:p.mi, w2:p.flash, w3:p.ev, wind:dark ? p.aqua : p.wind, gust:dark ? "#ff7fae" : p.gust, board:look === "dark" ? "#11111c" : look === "deep" ? p.out : p.board, type:dark ? "#fffdf4" : p.type, sub:dark ? "#d5d3e5" : p.sub,
@@ -146,10 +173,18 @@ function said() {
     facts:(f.facts || []).map(([a, b, x]) => a === "Direction" ? [a, b == null ? "–" : `${pt(b)}<small> ${b}°</small>`] : /wind$/.test(a) ? [a, b == null ? "–" : `${sp(b)}<small> ${un()}</small>`] : [a, `${b}<small>${x}</small>`])};
 
 }
+/* only when the answer is off: one small ticket with the next day that looks good */
+
+function next(f) {
+  if (f.status !== "off") return "";
+  
+  return ticket(LV.s && nextGood(LV.s, RN().after ? "tomorrow" : S.tab));
+}
+const ticket = n => n ? `<p class="next"><span class="mo">Next good session</span><b class="im">${n.when}</b><small>${n.sub}</small></p>` : "";
 function say() {
   const st = mood(), {f, w, text, facts, at, alert, level, tm} = said();
   const chance = f.pct == null ? "" : f.status === "storm" ? `<b>${f.pct}% chance</b> of strong wind.` : `<b>${f.pct}% chance</b> of 2+ rideable hours${tm ? " tomorrow" : ""}.`;
-  $("#say").innerHTML = `<div><div class="wall" style="--halo:${{on:"var(--c0)", maybe:"#ffb02e", storm:"#ff7a1a", off:"#ff3340", night:"#7f7bff", wait:"#000"}[st]};--ha:${{on:1, maybe:.5, storm:.7, off:S.sign === "1" ? .3 : 0, night:.4, wait:0}[st]}"><p class="v">${sign(w, st, S.sign)}</p></div><p class="word">${text} ${chance}</p></div><dl class="facts">${facts.map(([a, b]) => `<div><dt class="mo">${a}</dt><dd class="im">${b}</dd></div>`).join("")}</dl>`;
+  $("#say").innerHTML = `<div><div class="wall" style="--halo:${{on:"var(--c0)", maybe:"#ffb02e", storm:"#ff7a1a", off:"#ff3340", night:"#7f7bff", wait:"#000"}[st]};--ha:${{on:1, maybe:.5, storm:.7, off:S.sign === "1" ? .3 : 0, night:.4, wait:0}[st]}"><p class="v">${sign(w, st, S.sign)}</p></div><p class="word">${text} ${chance}</p>${next(f)}</div><dl class="facts">${facts.map(([a, b]) => `<div><dt class="mo">${a}</dt><dd class="im">${b}</dd></div>`).join("")}</dl>`;
   $("#alert").hidden = !alert; $("#alert").textContent = alert || ""; $("#alert").className = "alert" + (level === "caution" ? " caution" : "");
   $("#safe").hidden = !f.safety; $("#safe").textContent = f.safety || "";
   $("#at").textContent = at;
@@ -220,8 +255,8 @@ $("#dx").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", e => { if (e.target === dlg) return dlg.close(); const b = e.target.closest("[data-k]"); if (!b) return; S.deck = +b.dataset.k; dlg.close(); skin(); say(); draw(); });
 setInterval(() => { const d = pacificDay(); if (d !== S.dow) { S.dow = d; all(); if (dlg.open) decks(); } }, 30000);
 document.addEventListener("click", e => {
-  const b = e.target.closest("[data-d],[data-l],[data-y],[data-s],[data-t],[data-u],[data-w]"); if (!b) return; const d = b.dataset, id = Object.keys(d)[0], val = d[id];
-  if (d.d) S.day = d.d; if (d.y) S.lay = d.y; if (d.s) S.sign = d.s; if (d.l) S.look = d.l; if (d.t) S.tab = d.t; if (d.u) S.unit = d.u; if (d.w) S.win = S.win === +d.w ? null : +d.w; if (d.d || d.t) pick(); S.at = null; if (d.w) draw(); else all();
+  const b = e.target.closest("[data-d],[data-l],[data-y],[data-s],[data-n],[data-t],[data-u],[data-w]"); if (!b) return; const d = b.dataset, id = Object.keys(d)[0], val = d[id];
+  if (d.d) S.day = d.d; if (d.y) S.lay = d.y; if (d.s) S.sign = d.s; if (d.n) S.nx = d.n; if (d.l) S.look = d.l; if (d.t) S.tab = d.t; if (d.u) S.unit = d.u; if (d.w) S.win = S.win === +d.w ? null : +d.w; if (d.d || d.t) pick(); S.at = null; if (d.w) draw(); else all();
   const again = $(`[data-${id}="${val}"]`); if (again) again.focus({preventScroll:true});
 });
 const gw = $(".gw"), move = e => { const r = gw.getBoundingClientRect(); S.at = Math.max(0, Math.min(19, Math.round((e.clientX - r.left) / r.width * 19))); draw(); };

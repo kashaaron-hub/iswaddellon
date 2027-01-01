@@ -29,6 +29,7 @@ main{max-width:1180px;margin:auto;background:var(--board);color:var(--type);box-
 .tabs{display:flex;gap:8px}.tabs button{border:3px solid #0c0b12;background:none;min-height:46px;padding:0 16px;transform:skewX(-6deg);font-size:19px}.tabs button[aria-selected=true]{background:#0c0b12;color:var(--c0)}.tabs small{font:600 13px Inter,sans-serif;text-transform:none;letter-spacing:0;margin-left:8px;font-style:normal}
 .say{display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);gap:20px 34px;align-items:center;padding:30px 30px 28px;background:radial-gradient(circle,var(--dot) 1.500px,transparent 1.600px) 0 0/10px 10px,#07070b}
 .word{font-size:18px;line-height:1.45;margin:0;font-weight:550;max-width:34em;background:#07070b}.word b{color:var(--c1)}
+.next{margin:12px 0 0;display:grid;gap:1px;justify-items:start;justify-self:start;padding:9px 20px 10px 16px;border:2px dashed var(--c1);border-left:8px solid var(--c0);background:#0009;color:#fff}.next span{color:var(--c1)}.next b{font-size:27px;font-weight:400;line-height:1.2}.next small{font-size:14px}
 .facts{margin:0;display:grid;grid-template-columns:1.300fr 1.100fr 1fr}.facts div{padding:6px 0 6px 18px;position:relative}.facts div:before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:3px;background:#5b5b68;transform:skewX(-6deg)}
 .facts dt{color:var(--c1)}.facts dd{margin:4px 0 0;font-size:32px;line-height:1.2;white-space:nowrap}.facts dd small{font-size:19px}
 .alert{background:#ff4b3e;color:#170200;padding:13px 30px;font-weight:700}
